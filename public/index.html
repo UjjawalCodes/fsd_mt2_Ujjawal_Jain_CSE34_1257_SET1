@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management API</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Student Management API</h1>
+  <p>Add, view, update and delete students. Every request and response is shown in the log at the bottom.</p>
+
+  <h2 id="form-title">Add Student</h2>
+  <form id="student-form">
+    <p>
+      <label for="name">Name:</label>
+      <input id="name" name="name" type="text" placeholder="Aarav Sharma" autocomplete="off">
+    </p>
+    <p>
+      <label for="rollNo">Roll No:</label>
+      <input id="rollNo" name="rollNo" type="text" placeholder="CS101" autocomplete="off">
+    </p>
+    <p>
+      <label for="course">Course:</label>
+      <input id="course" name="course" type="text" placeholder="B.Tech CSE" autocomplete="off">
+    </p>
+    <p>
+      <label for="marks">Marks (0-100):</label>
+      <input id="marks" name="marks" type="text" placeholder="87" autocomplete="off">
+    </p>
+    <p>
+      <button type="submit" id="submit-btn">Add Student (POST)</button>
+      <button type="button" id="cancel-btn" hidden>Cancel Edit</button>
+      <button type="button" id="refresh-btn">Refresh List (GET)</button>
+    </p>
+  </form>
+  <p id="form-message"></p>
+
+  <h2>Students</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Roll No</th>
+        <th>Course</th>
+        <th>Marks</th>
+        <th>ID</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="students-body"></tbody>
+  </table>
+  <p id="empty-message">No students yet. Add one using the form above.</p>
+
+  <h2>Request / Response Log</h2>
+  <button type="button" id="clear-log-btn">Clear Log</button>
+  <div id="log">
+    <p id="log-empty">No requests yet.</p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
